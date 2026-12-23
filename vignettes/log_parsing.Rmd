@@ -66,7 +66,7 @@ kable(head(parsed, n = 10))
 ```
 
 We can also easily generate a histogram of the filetypes, or a plot of requests over time.
-```{r FALSE, fig.show='hold', warning = FALSE, message = FALSE}
+```{r FALSE, fig.show='hold', warning = FALSE, message = FALSE, fig.alt = c("Bar chart of NASA server log request counts by file type, showing gif (over 500) and html (over 200) as the most frequent types, followed by empty file extensions (about 100) and small counts for other types.", "Histogram titled Requests over time showing NASA server log request counts across July 1995, fluctuating mostly between 15 and 55 requests per bin with a peak just above 60 in mid-July.")}
 ggplot(na.omit(parsed)) + stat_count(aes(x=filetype))
 ggplot(na.omit(parsed)) + geom_histogram(aes(x=time)) + ggtitle("Requests over time")
 ```
